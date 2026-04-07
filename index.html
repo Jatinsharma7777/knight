@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KNIGHT PIXEL – CURSED SMP | Fight. Survive. Dominate.</title>
+  <meta name="description" content="Welcome to Knight Pixel – Cursed SMP. The darkest, most competitive Minecraft survival server. Fight. Survive. Dominate." />
+  <meta property="og:title" content="KNIGHT PIXEL – CURSED SMP" />
+  <meta property="og:description" content="Fight. Survive. Dominate. Join the dark fantasy Minecraft SMP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════ NAVBAR ═══ -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">⚔</span>
+        <span>KNIGHT PIXEL</span>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="#hero">Home</a>
+        <a href="#store">Store</a>
+        <a href="#commands">Commands</a>
+        <a href="#rules">Rules</a>
+        <a href="#team">Team</a>
+        <a href="#purchase">Buy Ranks</a>
+      </div>
+      <button class="nav-ip-btn" id="copyIPBtn" onclick="copyIP()">
+        <span class="ip-text">play.knightpixel.xyz</span>
+        <span class="copy-icon">📋</span>
+      </button>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ HERO ═══ -->
+  <section id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">☠ CURSED SMP</div>
+      <h1 class="hero-title">
+        <span class="title-line-1">KNIGHT PIXEL</span>
+        <span class="title-separator">–</span>
+        <span class="title-line-2 glow-text">CURSED SMP</span>
+      </h1>
+      <p class="hero-subtitle">Fight. Survive. Dominate.</p>
+      <p class="hero-desc">Enter a world where darkness rules, alliances break, and only the strongest claim the Crown. The void awaits your soul.</p>
+      <div class="hero-buttons">
+        <a href="#purchase" class="btn-primary" id="joinServerBtn">
+          <span>⚔ Join Server</span>
+          <div class="btn-glow"></div>
+        </a>
+        <a href="#store" class="btn-secondary" id="buyRanksBtn">
+          <span>🔮 Buy Ranks</span>
+        </a>
+      </div>
+      <div class="hero-ip-display">
+        <div class="ip-group">
+          <span class="ip-label">Java:</span>
+          <span class="ip-value">play.knightpixel.xyz</span>
+        </div>
+        <div class="ip-separator"></div>
+        <div class="ip-group">
+          <span class="ip-label">Bedrock:</span>
+          <span class="ip-value">play.knightpixel.xyz</span>
+          <span class="ip-label">Port:</span>
+          <span class="ip-value">25795</span>
+        </div>
+        <button class="ip-copy-btn" onclick="copyIP()">Copy</button>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-arrow"></div>
+      <span>Scroll to Enter</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ STORE ═══ -->
+  <section id="store">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">RANK STORE</div>
+        <h2 class="section-title">🩸 CURSED SMP STORE</h2>
+        <p class="section-subtitle">Choose your power. Claim your destiny. Ranks are monthly.</p>
+      </div>
+
+      <div class="rank-grid">
+
+        <!-- CURSED -->
+        <div class="rank-card rank-cursed" data-rank="cursed">
+          <div class="rank-card-glow"></div>
+          <div class="rank-icon">☠</div>
+          <div class="rank-name">CURSED</div>
+          <div class="rank-price">₹29<span class="rank-period">/mo</span></div>
+          <div class="rank-tag">Basic Supporter</div>
+          <ul class="rank-perks">
+            <li><span class="perk-check">✦</span> /hat command</li>
+            <li><span class="perk-check">✦</span> /nick command</li>
+            <li><span class="perk-check">✦</span> /anvil anywhere</li>
+            <li><span class="perk-check">✦</span> Exclusive Cursed tag</li>
+          </ul>
+          <a href="https://discord.gg/wNtGFYaj" target="_blank" class="rank-btn rank-btn-cursed">
+            <span>Buy Now</span>
+            <div class="rank-btn-glow"></div>
+          </a>
+        </div>
+
+        <!-- SEEKER -->
+        <div class="rank-card rank-seeker" data-rank="seeker">
+          <div class="rank-card-glow"></div>
+          <div class="rank-icon">🔎</div>
+          <div class="rank-name">SEEKER</div>
+          <div class="rank-price">₹79<span class="rank-period">/mo</span></div>
+          <div class="rank-tag">Includes ALL Cursed Perks</div>
+          <ul class="rank-perks">
+            <li><span class="perk-check">✦</span> /sethome (1 home)</li>
+            <li><span class="perk-check">✦</span> /home & /delhome</li>
+            <li><span class="perk-check">✦</span> Seeker tag</li>
+            <li class="inherited"><span class="perk-check">↳</span> All Cursed perks</li>
+          </ul>
+          <a href="https://discord.gg/wNtGFYaj" target="_blank" class="rank-btn rank-btn-seeker">
+            <span>Buy Now</span>
+            <div class="rank-btn-glow"></div>
+          </a>
+        </div>
+
+        <!-- BLOODHEAD -->
+        <div class="rank-card rank-blood rank-popular" data-rank="bloodhead">
+          <div class="rank-card-glow"></div>
+          <div class="rank-popular-badge">🔥 POPULAR</div>
+          <div class="rank-icon">🩸</div>
+          <div class="rank-name">BLOODHEAD</div>
+          <div class="rank-price">₹149<span class="rank-period">/mo</span></div>
+          <div class="rank-tag">Includes ALL Seeker Perks</div>
+          <ul class="rank-perks">
+            <li><span class="perk-check">✦</span> /vanish</li>
+            <li><span class="perk-check">✦</span> /sethome (2 homes)</li>
+            <li><span class="perk-check">✦</span> Bloodhead tag</li>
+            <li class="inherited"><span class="perk-check">↳</span> All Seeker & Cursed perks</li>
+          </ul>
+          <a href="https://discord.gg/wNtGFYaj" target="_blank" class="rank-btn rank-btn-blood">
+            <span>Buy Now</span>
+            <div class="rank-btn-glow"></div>
+          </a>
+        </div>
+
+        <!-- VOIDWALKER -->
+        <div class="rank-card rank-void rank-elite" data-rank="voidwalker">
+          <div class="rank-card-glow"></div>
+          <div class="rank-elite-badge">👑 HIGHEST</div>
+          <div class="rank-icon">🔮</div>
+          <div class="rank-name">VOIDWALKER</div>
+          <div class="rank-price">₹199<span class="rank-period">/mo</span></div>
+          <div class="rank-tag">Includes ALL Previous Perks</div>
+          <ul class="rank-perks">
+            <li><span class="perk-check">✦</span> /heal</li>
+            <li><span class="perk-check">✦</span> /repairall</li>
+            <li><span class="perk-check">✦</span> /fly</li>
+            <li><span class="perk-check">✦</span> /vanish</li>
+            <li><span class="perk-check">✦</span> /sethome (3 homes)</li>
+            <li><span class="perk-check">✦</span> Exclusive Voidwalker tag</li>
+            <li class="inherited"><span class="perk-check">↳</span> All previous perks</li>
+          </ul>
+          <a href="https://discord.gg/wNtGFYaj" target="_blank" class="rank-btn rank-btn-void">
+            <span>Buy Now</span>
+            <div class="rank-btn-glow"></div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ COMMANDS ═══ -->
+  <section id="commands">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">GAMEPLAY</div>
+        <h2 class="section-title">⚙ Basic Commands</h2>
+        <p class="section-subtitle">Essential commands available to all players</p>
+      </div>
+      <div class="commands-grid">
+        <div class="command-card">
+          <div class="cmd-icon">🏃</div>
+          <div class="cmd-name">/tpa</div>
+          <div class="cmd-desc">Teleport request to player</div>
+        </div>
+        <div class="command-card">
+          <div class="cmd-icon">✅</div>
+          <div class="cmd-name">/tpaccept</div>
+          <div class="cmd-desc">Accept teleport request</div>
+        </div>
+        <div class="command-card">
+          <div class="cmd-icon">💬</div>
+          <div class="cmd-name">/msg</div>
+          <div class="cmd-desc">Private message a player</div>
+        </div>
+        <div class="command-card">
+          <div class="cmd-icon">💰</div>
+          <div class="cmd-name">/pay</div>
+          <div class="cmd-desc">Send in-game currency</div>
+        </div>
+        <div class="command-card">
+          <div class="cmd-icon">🪑</div>
+          <div class="cmd-name">/sit</div>
+          <div class="cmd-desc">Sit down anywhere</div>
+        </div>
+        <div class="command-card">
+          <div class="cmd-icon">🌀</div>
+          <div class="cmd-name">/spin</div>
+          <div class="cmd-desc">Spin your character</div>
+        </div>
+        <div class="command-card">
+          <div class="cmd-icon">🛒</div>
+          <div class="cmd-name">/shop</div>
+          <div class="cmd-desc">Open the server shop</div>
+        </div>
+        <div class="command-card">
+          <div class="cmd-icon">💤</div>
+          <div class="cmd-name">/afk</div>
+          <div class="cmd-desc">Mark yourself as AFK</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ SPECIAL RANKS ═══ -->
+  <section id="special-ranks">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">PRESTIGE</div>
+        <h2 class="section-title">🏆 Special Ranks</h2>
+        <p class="section-subtitle">Earned through power, achievement, or dedication</p>
+      </div>
+      <div class="special-ranks-grid">
+        <div class="special-rank-card">
+          <div class="sr-icon">👑</div>
+          <div class="sr-name">KING</div>
+          <div class="sr-desc">Crown holder. Controls the server's fate. One ruler. One throne.</div>
+          <div class="sr-badge">Crown Holder</div>
+        </div>
+        <div class="special-rank-card">
+          <div class="sr-icon">🏆</div>
+          <div class="sr-name">S1 CHAMPION</div>
+          <div class="sr-desc">The legendary Season I Champion. Holder of unmatched glory.</div>
+          <div class="sr-badge sr-badge-gold">Deadnote2012</div>
+        </div>
+        <div class="special-rank-card">
+          <div class="sr-icon">🎥</div>
+          <div class="sr-name">YOUTUBER</div>
+          <div class="sr-desc">Content creators who showcase Knight Pixel. Apply via ticket.</div>
+          <div class="sr-badge sr-badge-red">Apply via Ticket</div>
+        </div>
+        <div class="special-rank-card">
+          <div class="sr-icon">🛠</div>
+          <div class="sr-name">ADMIN</div>
+          <div class="sr-desc">Enforcers of order. Server moderators and administrators.</div>
+          <div class="sr-badge sr-badge-purple">Staff Only</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ PURCHASE ═══ -->
+  <section id="purchase">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">PAYMENT</div>
+        <h2 class="section-title">💳 How to Buy</h2>
+        <p class="section-subtitle">Simple steps to claim your power</p>
+      </div>
+      <div class="purchase-layout">
+        <div class="purchase-steps">
+          <div class="purchase-step">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <div class="step-title">Open a Ticket</div>
+              <div class="step-desc">Join our Discord server and open a purchase ticket in the correct channel.</div>
+            </div>
+          </div>
+          <div class="purchase-step">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <div class="step-title">Ping an Admin</div>
+              <div class="step-desc">Tag an admin in your ticket. Mention the rank you want to purchase.</div>
+            </div>
+          </div>
+          <div class="purchase-step">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <div class="step-title">Complete Payment</div>
+              <div class="step-desc">Pay using your preferred method. Send screenshot as confirmation.</div>
+            </div>
+          </div>
+          <div class="purchase-step">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <div class="step-title">Rank Activated</div>
+              <div class="step-desc">Your rank will be applied in-game within minutes. Enjoy your power!</div>
+            </div>
+          </div>
+        </div>
+        <div class="payment-methods">
+          <div class="pm-title">💳 Payment Methods</div>
+          <div class="pm-cards">
+            <div class="pm-card">
+              <div class="pm-icon">🇮🇳</div>
+              <div class="pm-name">UPI</div>
+              <div class="pm-desc">Instant transfer</div>
+            </div>
+            <div class="pm-card">
+              <div class="pm-icon">📱</div>
+              <div class="pm-name">Paytm</div>
+              <div class="pm-desc">Wallet & bank</div>
+            </div>
+            <div class="pm-card">
+              <div class="pm-icon">🌐</div>
+              <div class="pm-name">PayPal</div>
+              <div class="pm-desc">International</div>
+            </div>
+          </div>
+          <div class="pm-note">
+            <span>⚠</span>
+            <span><strong>Note:</strong> All ranks are <strong>monthly subscriptions</strong>. Renewal required each month.</span>
+          </div>
+          <div style="display: flex; gap: 10px; flex-direction: column;">
+            <a href="https://discord.gg/wNtGFYaj" target="_blank" class="discord-btn main-purchase-btn">
+              <span>🎟 Join Discord to Buy</span>
+              <div class="btn-glow"></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ RULES ═══ -->
+  <section id="rules">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">LAW</div>
+        <h2 class="section-title">📜 Server Rules</h2>
+        <p class="section-subtitle">Break the rules, face the consequences. No exceptions.</p>
+      </div>
+      <div class="rules-container">
+
+        <div class="rule-accordion">
+          <button class="rule-accordion-btn active" onclick="toggleRule(this)" id="ruleGeneral">
+            <span class="rule-acc-icon">⚖</span>
+            <span>General Rules</span>
+            <span class="rule-acc-arrow">▼</span>
+          </button>
+          <div class="rule-accordion-content open">
+            <ul class="rule-list">
+              <li>✦ Respect all players – no toxic behaviour</li>
+              <li>✦ No hate speech, harassment, or discrimination</li>
+              <li>✦ Follow all staff instructions</li>
+              <li>✦ No impersonation of staff or players</li>
+              <li>✦ English or Hindi only in global chat</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule-accordion">
+          <button class="rule-accordion-btn" onclick="toggleRule(this)" id="ruleBanned">
+            <span class="rule-acc-icon">🚫</span>
+            <span>Strictly Banned</span>
+            <span class="rule-acc-arrow">▼</span>
+          </button>
+          <div class="rule-accordion-content">
+            <div class="ban-warning">⚠ INSTANT BAN — ZERO TOLERANCE</div>
+            <ul class="rule-list rule-ban-list">
+              <li>☠ Hacks / Cheats / Modified clients</li>
+              <li>☠ X-ray texture packs or mods</li>
+              <li>☠ Item duplication glitches</li>
+              <li>☠ Server exploits or crash exploits</li>
+              <li>☠ Doxxing or sharing personal info</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule-accordion">
+          <button class="rule-accordion-btn" onclick="toggleRule(this)" id="ruleGameplay">
+            <span class="rule-acc-icon">⚠</span>
+            <span>Gameplay Rules</span>
+            <span class="rule-acc-arrow">▼</span>
+          </button>
+          <div class="rule-accordion-content">
+            <div class="rule-allowed-banner">✅ THESE ARE ALLOWED — IT'S CURSED SMP!</div>
+            <ul class="rule-list rule-allowed-list">
+              <li>⚔ PvP – Combat is encouraged</li>
+              <li>🏴‍☠️ Raiding – Bases can be raided</li>
+              <li>💀 Stealing – Items can be stolen</li>
+              <li>🪤 Trapping – Player traps are allowed</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule-accordion">
+          <button class="rule-accordion-btn" onclick="toggleRule(this)" id="ruleSpawn">
+            <span class="rule-acc-icon">🛑</span>
+            <span>Spawn Rules</span>
+            <span class="rule-acc-arrow">▼</span>
+          </button>
+          <div class="rule-accordion-content">
+            <ul class="rule-list">
+              <li>✦ No griefing near spawn area</li>
+              <li>✦ No killing players within spawn protection</li>
+              <li>✦ Keep spawn clean and functional</li>
+              <li>✦ No blocking spawn exits</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule-accordion">
+          <button class="rule-accordion-btn" onclick="toggleRule(this)" id="ruleCrown">
+            <span class="rule-acc-icon">👑</span>
+            <span>Crown System</span>
+            <span class="rule-acc-arrow">▼</span>
+          </button>
+          <div class="rule-accordion-content">
+            <ul class="rule-list rule-crown-list">
+              <li>👑 Only one player can hold the Crown at a time</li>
+              <li>⚔ Crown transfers only by killing the King in PvP</li>
+              <li>👮 Admins may transfer Crown in exceptional cases</li>
+              <li>🏆 Converting the Crown = Winning the Season</li>
+              <li>🔥 Win condition: Hold Crown, complete Win Ritual</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">TEAM</div>
+        <h2 class="section-title">👥 Meet the Team</h2>
+        <p class="section-subtitle">The legends who built this world of darkness</p>
+      </div>
+      <div class="team-grid">
+
+        <div class="team-card team-founder">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar">
+            <img src="agrim.png" alt="Agrim" style="object-fit: cover;" onerror="this.src='https://mc-heads.net/avatar/agrimkumar7/100'" />
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="team-role-badge team-role-founder">⚔ Founder</div>
+          <div class="team-name">Agrim Kumar</div>
+          <div class="team-ign">agrimkumar7</div>
+          <a href="https://discord.gg/wNtGFYaj" target="_blank" class="team-discord-btn">🎮 Discord</a>
+        </div>
+
+        <div class="team-card team-owner">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar">
+            <img src="rohit.png" alt="Rohit" style="object-fit: cover;" onerror="this.src='https://mc-heads.net/avatar/mrsoul19/100'" />
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="team-role-badge team-role-owner">👑 Owner</div>
+          <div class="team-name">Rohit</div>
+          <div class="team-ign">mrsoul19</div>
+          <a href="https://discord.gg/wNtGFYaj" target="_blank" class="team-discord-btn">🎮 Discord</a>
+        </div>
+
+        <div class="team-card team-coowner">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar">
+            <img src="https://mc-heads.net/avatar/shreya__xd/100" alt="shreya__xd" onerror="this.src='https://cravatar.eu/avatar/shreya__xd/100.png'" />
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="team-role-badge team-role-coowner">🌸 Co-Owner</div>
+          <div class="team-name">Shreya</div>
+          <div class="team-ign">shreya__xd</div>
+          <a href="https://discord.gg/wNtGFYaj" target="_blank" class="team-discord-btn">🎮 Discord</a>
+        </div>
+
+        <div class="team-card team-mod">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar">
+            <img src="demonicc.png" alt="Demonicc" style="object-fit: cover;" onerror="this.src='https://mc-heads.net/avatar/demonicc0704/100'" />
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="team-role-badge team-role-mod">🛡 Senior Mod</div>
+          <div class="team-name">Demonicc</div>
+          <div class="team-ign">demonicc0704</div>
+          <a href="https://discord.gg/wNtGFYaj" target="_blank" class="team-discord-btn">🎮 Discord</a>
+        </div>
+
+        <div class="team-card team-mod">
+          <div class="team-card-glow"></div>
+          <div class="team-avatar">
+            <img src="eco.png" alt="Eco Mistri" style="object-fit: cover;" onerror="this.src='https://mc-heads.net/avatar/muralidharsingh/100'" />
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="team-role-badge team-role-mod">🛡 Senior Mod</div>
+          <div class="team-name">Eco Mistri</div>
+          <div class="team-ign">muralidharsingh</div>
+          <a href="https://discord.gg/wNtGFYaj" target="_blank" class="team-discord-btn">🎮 Discord</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--  FOOTER  -->
+  <footer id="footer">
+    <div class="footer-particles"></div>
+    <div class="footer-container">
+      <div class="footer-logo">
+        <span class="footer-logo-icon">⚔</span>
+        <span class="footer-logo-text">KNIGHT PIXEL</span>
+      </div>
+      <div class="footer-tagline">"Play Smart. Trust No One."</div>
+      <div class="footer-links">
+        <a href="https://discord.gg/wNtGFYaj" target="_blank" class="footer-social discord-link">
+          <span>🎮</span><span>Discord</span>
+        </a>
+        <a href="https://www.youtube.com/@KnightPixelofficial" target="_blank" class="footer-social youtube-link">
+          <span>▶</span><span>YouTube</span>
+        </a>
+      </div>
+      <div class="footer-ip">
+        <span>IP: </span>
+        <span class="footer-ip-text">play.knightpixel.xyz (Bedrock Port: 25795)</span>
+        <button onclick="copyIP()" class="footer-copy-btn">Copy</button>
+      </div>
+      <div class="footer-copyright">
+        © 2025 Knight Pixel – Cursed SMP. All rights reserved. | Not affiliated with Mojang AB.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">✓ Server Info Copied!</div>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
